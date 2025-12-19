@@ -14,6 +14,7 @@ const field = @import("field");
 // Export implementations
 pub const poseidon2_mod = @import("poseidon2.zig");
 pub const merkle = @import("merkle.zig");
+pub const polynomial = @import("polynomial.zig");
 
 // Re-export for convenience
 pub const Poseidon2 = poseidon2_mod.Poseidon2;
@@ -28,13 +29,13 @@ pub const Hash = struct {
     }
 };
 
-// Polynomial operations (placeholder for future implementation)
-pub const Polynomial = struct {
-    // Polynomial operations
-    // TODO: Implement univariate polynomial arithmetic
-    // TODO: Implement multivariate polynomial operations
-    // TODO: Implement FFT/NTT
-};
+// Polynomial operations
+pub const Polynomial = polynomial;
+pub const UnivariatePolynomial = polynomial.UnivariatePolynomial;
+pub const MultivariatePolynomial = polynomial.MultivariatePolynomial;
+pub const FFT = polynomial.FFT;
+pub const NTT = polynomial.NTT;
+pub const PolynomialCommitment = polynomial.PolynomialCommitment;
 
 test "crypto module loads" {
     const allocator = std.testing.allocator;
