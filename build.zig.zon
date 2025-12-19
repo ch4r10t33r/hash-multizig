@@ -1,0 +1,20 @@
+.{
+    .name = .hash_multizig,
+    .version = "0.1.0",
+    .fingerprint = 0x1e1323d5e367a41e, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.14.1",
+    .dependencies = .{
+        // Note: hash-zig dependency removed - we implement our own XMSS
+        // compatible with leanMultisig. hash-zig can be added in future when
+        // leanMultisig adds it as a dependency to leanSig.
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "benchmark",
+        "LICENSE",
+        "README.md",
+        ".github",
+    },
+}

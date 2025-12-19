@@ -1,0 +1,105 @@
+# Zig build artifacts
+zig-out/
+zig-cache/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.wasm
+*.test
+
+# Zig package manager
+.deps/
+.zig-cache/
+zig-packages/
+
+# Build directories
+build/
+dist/
+out/
+bin/
+
+# Test artifacts
+test-results/
+*.test.exe
+*.test
+
+# Coverage reports
+coverage/
+*.profraw
+*.profdata
+llvm-cov/
+
+# IDE and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# OS-specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+*.backup
+*~
+
+# Benchmark results
+benchmark/results/
+benchmark/*.csv
+benchmark/*.json
+benchmark/*.txt
+
+# Documentation build
+docs/_build/
+docs/.doctrees/
+*.html
+site/
+
+# Environment and config
+.env
+.env.local
+.env.*.local
+*.local
+
+# Debug files
+*.dSYM/
+*.pdb
+*.ilk
+*.map
+
+# Profiling
+*.prof
+perf.data*
+callgrind.out.*
+
+# Package lock files (if using package manager)
+# Note: build.zig.zon should be committed, but lock files might be generated
+
+# Local development
+local/
+tmp/
+temp/
+
+# Project-specific
+PORTING_TASKS.md

@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ziglang/zig-bundle@master
+        with:
+          zig-version: "0.14.1"
+      - name: Check formatting
+        run: zig build lint
+
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ziglang/zig-bundle@master
+        with:
+          zig-version: "0.14.1"
+      - name: Fetch dependencies
+        run: zig build --fetch
+      - name: Build (Debug)
+        run: zig build
+      - name: Build (ReleaseFast)
+        run: zig build -Doptimize=ReleaseFast
+      - name: Build (ReleaseSmall)
+        run: zig build -Doptimize=ReleaseSmall
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ziglang/zig-bundle@master
+        with:
+          zig-version: "0.14.1"
+      - name: Fetch dependencies
+        run: zig build --fetch
+      - name: Run tests
+        run: zig build test
+
+  test-modules:
+    name: Test Modules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ziglang/zig-bundle@master
+        with:
+          zig-version: "0.14.1"
+      - name: Fetch dependencies
+        run: zig build --fetch
+      - name: Test field module
+        run: zig build test-field
+      - name: Test crypto module
+        run: zig build test-crypto
+
+  benchmark:
+    name: Benchmark
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ziglang/zig-bundle@master
+        with:
+          zig-version: "0.14.1"
+      - name: Fetch dependencies
+        run: zig build --fetch
+      - name: Build benchmarks
+        run: zig build benchmark
+      - name: Run benchmarks
+        run: zig build benchmark
+        continue-on-error: true  # Benchmarks may not be fully implemented yet
+
