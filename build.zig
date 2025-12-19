@@ -193,8 +193,20 @@ pub fn build(b: *std.Build) void {
     // Format step
     const fmt_step = b.step("fmt", "Format code");
     const fmt_cmd_write = b.addFmt(.{
-        .paths = &.{ "src", "benchmark", "build.zig" },
+        .paths = &.{ "src", "benchmark", "build.zig", "tests" },
         .check = false,
     });
     fmt_step.dependOn(&fmt_cmd_write.step);
+
+    // Compatibility tests
+    const compat_tests = b.addTest(.{
+        .root_source_file = b.path("tests/compatibility.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+    compat_tests.root_module.addImport("field", field_mod);
+    compat_tests.root_module.addImport("crypto", crypto_mod);
+    const run_compat_tests = b.addRunArtifact(compat_tests);
+    const compat_test_step = b.step("test-compat", "Run compatibility tests with leanMultisig");
+    compat_test_step.dependOn(&run_compat_tests.step);
 }
