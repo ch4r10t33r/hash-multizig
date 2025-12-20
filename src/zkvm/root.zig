@@ -10,29 +10,18 @@ const field = @import("field");
 const crypto = @import("crypto");
 const air = @import("air");
 
-// TODO: Design VM instruction set (inspired by Cairo paper)
-// TODO: Implement VM execution engine
-// TODO: Implement VM state management
-// TODO: Implement memory management
-// TODO: Implement trace generation
+// Export VM implementation
+pub const vm = @import("vm.zig");
 
-pub const VM = struct {
-    // Virtual machine instance
-    // TODO: Define VM structure
-};
-
-pub const Instruction = struct {
-    // VM instruction definition
-    // TODO: Define instruction set
-};
-
-pub const Trace = struct {
-    // Execution trace for proving
-    // TODO: Define trace structure
-};
+// Re-export for convenience
+pub const VM = vm.VM;
+pub const VMState = vm.VMState;
+pub const Instruction = vm.Instruction;
+pub const Opcode = vm.Opcode;
+pub const ExecutionTrace = vm.ExecutionTrace;
+pub const TraceStep = vm.TraceStep;
 
 test "zkvm module loads" {
     // Placeholder test
     try std.testing.expect(true);
 }
-

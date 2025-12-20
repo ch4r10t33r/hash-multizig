@@ -125,7 +125,7 @@ See [DEVELOPMENT.md](./DEVELOPMENT.md) for development guidelines and contributi
 
 ## License
 
-Licensed under the Apache License 2.0 - see [LICENSE](./LICENSE) file for details.
+Licensed under the MIT License - see [LICENSE](./LICENSE) file for details.
 
 ## Acknowledgments
 

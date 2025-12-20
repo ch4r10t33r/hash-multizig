@@ -8,31 +8,17 @@
 
 const std = @import("std");
 
-// TODO: Implement KoalaBear field from scratch (compatible with leanMultisig)
-// TODO: Add field-specific operations and extensions as needed
-// TODO: Implement field extensions (quadratic, higher-degree) if required
+// Export KoalaBear field implementation
+pub const koalabear = @import("koalabear.zig");
+pub const FieldElement = koalabear.FieldElement;
+pub const MODULUS = koalabear.MODULUS;
 
-pub const Field = struct {
-    // Field element type from hash-zig
-    // TODO: Import and expose appropriate field types from hash-zig
-    
-    /// Add two field elements
-    pub fn add(a: anytype, b: anytype) @TypeOf(a) {
-        _ = b;
-        // TODO: Implement using hash-zig field operations
-        return a;
-    }
-    
-    /// Multiply two field elements
-    pub fn mul(a: anytype, b: anytype) @TypeOf(a) {
-        _ = b;
-        // TODO: Implement using hash-zig field operations
-        return a;
-    }
-};
+// Re-export for convenience
+pub const Field = koalabear.FieldElement;
 
 test "field module loads" {
-    // Placeholder test
-    try std.testing.expect(true);
+    const a = FieldElement.fromU64(42);
+    const b = FieldElement.fromU64(10);
+    const sum = a.add(b);
+    try std.testing.expectEqual(@as(u64, 52), sum.toU64());
 }
-
